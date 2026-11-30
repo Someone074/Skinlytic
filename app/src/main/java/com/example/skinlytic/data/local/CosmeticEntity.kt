@@ -11,7 +11,8 @@ data class CosmeticEntity(
     val id: Int = 0,
     val name: String,
     val brand: String,
-    val date: Date, // Revisar
+    val openingDate: Long,
+    val paoMonths: Int,
     val step: String,
     val composition: String,
     val isDaytime: Boolean = true

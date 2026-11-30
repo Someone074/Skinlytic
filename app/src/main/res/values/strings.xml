@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">Skinlytic</string>
+
+    <!---->
+    <string name="expires_on">Caduca %1$s</string>
+    <string name="expired_on">Caducó el %1$s</string>
 </resources>
