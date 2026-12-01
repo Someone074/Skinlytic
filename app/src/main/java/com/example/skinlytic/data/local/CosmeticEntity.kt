@@ -10,10 +10,10 @@ data class CosmeticEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
     val name: String,
-    val brand: String,
     val openingDate: Long,
     val paoMonths: Int,
-    val step: String,
+    val step: Int,
+    val stepName: String,
     val composition: String,
     val isDaytime: Boolean = true
 

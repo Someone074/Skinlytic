@@ -1,7 +1,42 @@
 <resources>
     <string name="app_name">Skinlytic</string>
 
-    <!---->
+    <!-- RoutineCatalogScreen -->
     <string name="expires_on">Caduca %1$s</string>
     <string name="expired_on">Caducó el %1$s</string>
+    <string name="go_night_routine">Ir a Rutina Nocturna</string>
+    <string name="go_day_routine">Ir a Rutina Diurna</string>
+    <string name="add_cosmetic">Añadir cosmético</string>
+    <string name="go_home">Volver al Inicio</string>
+    <string name="day_routine">Rutina Diurna</string>
+    <string name="night_routine">Rutina Nocturna</string>
+    <string name="txt_day_routine">Tu ritual para empezar el día</string>
+    <string name="txt_night_routine">Tu ritual para cerrar el día</string>
+    <string name="btn_menu">Menú</string>
+    <string name="valid_cosmetics">Vigentes</string>
+    <string name="expired_cosmetics">Caducados</string>
+    <string name="default_desc">Imagen predeterminada</string>
+    <string name="expiration_desc">Icono de caducidad</string>
+    <string name="access_cosmetic">Accede al cosmético</string>
+
+    <!-- CosmeticEditorScreen -->
+    <string name="field_name">Nombre del cosmético</string>
+    <string name="field_step">Nº de paso</string>
+    <string name="field_brand">Marca</string>
+    <string name="field_pao">Código PAO</string>
+    <string name="field_composition">Composición</string>
+    <string name="step_details">● Paso %1$d • %2$s</string>
+    <string name="use_at_night">Usar por la noche</string>
+    <string name="save_changes">Guardar cambios</string>
+    <string name="edit_cosmetic">Editar cosmético</string>
+    <string name="btn_back">Volver</string>
+    <string name="field_openingDate">Fecha de primer uso</string>
+    <string name="home_date">Jueves, 1 de octubre</string>
+    <string name="home_greeting">Buenos días, Lucía</string>
+    <string name="home_weather_summary">18ºC • humedad alta</string>
+    <string name="home_weather_tip">Hoy tu piel te agradecerá hidratación ligera y SPF.</string>
+    <string name="home_routines_title">Mis rutinas</string>
+    <string name="home_footer_quote">Pequeños gestos, piel cuidada</string>
+
+
 </resources>

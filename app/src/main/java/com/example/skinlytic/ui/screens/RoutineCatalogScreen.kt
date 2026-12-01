@@ -1,6 +1,6 @@
 package com.example.skinlytic.ui.screens
 
-import com.example.skinlytic.ui.navigation.AppRoute
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
@@ -35,20 +36,23 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
 import com.example.skinlytic.R
 import com.example.skinlytic.ui.components.CosmeticCard
+import com.example.skinlytic.ui.components.ExpirationFilterToggle
 import com.example.skinlytic.ui.viewmodel.CosmeticViewModel
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RoutineCatalogScreen(
     viewModel: CosmeticViewModel,
@@ -61,7 +65,20 @@ fun RoutineCatalogScreen(
     val coroutineScope = rememberCoroutineScope()
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
-    val cosmetics by viewModel.CosmeticsList.collectAsStateWithLifecycle()
+    val cosmetics by
+    if (isDaytime) { viewModel.CosmeticsDayList.collectAsStateWithLifecycle() // Rutina Diurna
+    } else { viewModel.CosmeticsNightList.collectAsStateWithLifecycle() } // Rutina Nocturna
+
+    var showExpired by remember { mutableStateOf(false) }
+
+    val (expiredList, activeList) = remember(cosmetics) {
+        cosmetics.partition { cosmetic ->
+            viewModel.getExpirationInfo(cosmetic.openingDate, cosmetic.paoMonths).second
+        }
+    }
+
+    // Cosméticos mostrados (Vigentes o Caducados)
+    val displayedCosmetics = if (showExpired) expiredList else activeList
 
     ModalNavigationDrawer(
         drawerState = drawerState,
@@ -72,7 +89,7 @@ fun RoutineCatalogScreen(
                 // Cabecera del Menú Lateral
                 Box(modifier = Modifier.fillMaxWidth().padding(24.dp)) {
                     Text(
-                        text = "Skinlytic",
+                        text = "Skinlytic", // Título de la aplicación
                         style = MaterialTheme.typography.headlineMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -117,30 +134,37 @@ fun RoutineCatalogScreen(
         }
     ) {
         Scaffold(
-            // Título de la aplicación
             topBar = {
-                TopAppBar(
-                    title = {
-                        Column {
-                            Text(
-                                text = stringResource(id =
-                                    if (isDaytime) R.string.day_routine else R.string.night_routine),
-                                color = Color.White,
-                                fontSize = 40.sp
-                            )
-                            Text(
-                                text = stringResource(id =
-                                    if (isDaytime) R.string.txt_day_routine else R.string.txt_night_routine),
-                                color = Color.White,
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                    },
-                    // Botón o indicador de Vigentes o Caducados
-                    colors = TopAppBarDefaults.topAppBarColors( // Revisar colores
-                        containerColor = MaterialTheme.colorScheme.primaryContainer
+                Column(
+                    modifier = Modifier.background(MaterialTheme.colorScheme.primaryContainer)
+                ) {
+                    TopAppBar(
+                        title = {
+                            Column {
+                                Text(
+                                    text = stringResource(id =
+                                        if (isDaytime) R.string.day_routine else R.string.night_routine),
+                                    color = Color.White,
+                                    fontSize = 32.sp
+                                )
+                                Text(
+                                    text = stringResource(id =
+                                        if (isDaytime) R.string.txt_day_routine else R.string.txt_night_routine),
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                            }
+                        },
+                        colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
                     )
-                )
+                    ExpirationFilterToggle( // Filtro estilo cápsula
+                        showExpired = showExpired,
+                        onFilterChange = { showExpired = it },
+                        activeCount = activeList.size,
+                        expiredCount = expiredList.size,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp)
+                    )
+                }
             },
             // Botón de hamburguesa para abrir el Drawer
             floatingActionButton = {
@@ -164,7 +188,7 @@ fun RoutineCatalogScreen(
                 contentPadding = PaddingValues(19.dp),
                 verticalArrangement = Arrangement.spacedBy(15.dp)
             ) {
-                items(items = cosmetics, key = { p -> p.id }) { cosmetic ->
+                items(items = displayedCosmetics, key = { p -> p.id }) { cosmetic ->
                     // Obtención de valores por medio del cálculo del ViewModel
                     val (formattedDate, isExpired) = viewModel.getExpirationInfo(
                         openingDate = cosmetic.openingDate,

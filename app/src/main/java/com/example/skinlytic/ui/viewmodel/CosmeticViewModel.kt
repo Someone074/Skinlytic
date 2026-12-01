@@ -15,18 +15,33 @@ import java.util.Locale
 class CosmeticViewModel(private val repository: CosmeticRepository) : ViewModel() {
 
     // Conversión automática del Flow de Room en StateFlow reactivo para Compose
-    val CosmeticsList: StateFlow<List<CosmeticEntity>> = repository.allCosmetics
+    val CosmeticsList: StateFlow<List<CosmeticEntity>> = repository.allCosmetics // Revisar
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
         )
 
-    fun addCosmetic(name: String, brand: String, openingDate: Long, paoMonths: Int, step: String, composition: String, isDaytime: Boolean) {
+    val CosmeticsDayList: StateFlow<List<CosmeticEntity>> = repository.allCosmeticsDay
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
+
+    val CosmeticsNightList: StateFlow<List<CosmeticEntity>> = repository.allCosmeticsNight
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
+
+    fun addCosmetic(name: String, stepName: String, openingDate: Long, paoMonths: Int,
+                    step: Int, composition: String, isDaytime: Boolean) {
         viewModelScope.launch {
             val new = CosmeticEntity(
                 name = name,
-                brand = brand,
+                stepName = stepName,
                 openingDate = openingDate,
                 paoMonths = paoMonths,
                 step = step,
@@ -48,18 +63,26 @@ class CosmeticViewModel(private val repository: CosmeticRepository) : ViewModel(
         val formatter = SimpleDateFormat("dd MMM yyyy", Locale("es", "ES"))
         val formattedDate = formatter.format(calendar.time).replace(".", "")
 
-        // Cambio de texto por caducidad
-        //val text = stringResource(if (isExpired) R.string.expired_on else R.string.expires_on, formattedDate)
-
         return Pair(formattedDate, isExpired)
     }
 
-    /*
-    fun conmutarFavorito(pelicula: CosmeticEntity) {
+    suspend fun getCosmeticById(id: Int): CosmeticEntity? { return repository.obtainById(id) }
+
+    fun updateCosmetic(id: Int, name: String, stepName: String, openingDate: Long, paoMonths: Int,
+                       step: Int, composition: String, isDaytime: Boolean
+    ) {
         viewModelScope.launch {
-            val actualizada = pelicula.copy(esFavorita = !pelicula.esFavorita)
-            repository.actualizar(actualizada)
+            val updatedCosmetic = CosmeticEntity(
+                id = id,
+                name = name,
+                stepName = stepName,
+                openingDate = openingDate,
+                paoMonths = paoMonths,
+                step = step,
+                composition = composition,
+                isDaytime = isDaytime
+            )
+            repository.update(updatedCosmetic)
         }
     }
-     */
 }

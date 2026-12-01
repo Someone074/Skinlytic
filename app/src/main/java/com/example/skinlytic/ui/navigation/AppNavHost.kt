@@ -19,10 +19,7 @@ import com.example.skinlytic.ui.screens.CosmeticEditorScreen
 import com.example.skinlytic.ui.screens.HomeScreen
 
 @Composable
-fun AppNavHost(
-    isDaytime: Boolean,
-    onToggleDaytime: () -> Unit
-) {
+fun AppNavHost() {
     val navController = rememberNavController()
     val context = LocalContext.current
     val app = context.applicationContext as SkinlyticApplication
@@ -40,10 +37,14 @@ fun AppNavHost(
             composable(AppRoute.Home.path) {
                 HomeScreen(
                     onOpenDayRoutine = {
-                        navController.navigate(AppRoute.RoutineCatalog.createRoute(true))
+                        navController.navigate(AppRoute.RoutineCatalog.createRoute(true)) {
+                            launchSingleTop = true
+                        }
                     },
                     onOpenNightRoutine = {
-                        navController.navigate(AppRoute.RoutineCatalog.createRoute(false))
+                        navController.navigate(AppRoute.RoutineCatalog.createRoute(false)) {
+                            launchSingleTop = true
+                        }
                     }
                 )
             }
@@ -112,7 +113,14 @@ fun AppNavHost(
                     cosmeticId = id,
                     isDaytime = editorIsDaytime,
                     viewModel = cosmeticViewModel,
-                    onComeback = { navController.popBackStack() }
+                    onComeback = { navController.popBackStack() },
+                    onSavedCosmetic = { finalIsDaytime -> // Lleva a la rutina final
+                        val targetRoute = AppRoute.RoutineCatalog.createRoute(isDaytime = finalIsDaytime)
+                        navController.navigate(targetRoute) {
+                            popUpTo(AppRoute.CosmeticEditor.path) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
                 )
             }
         }

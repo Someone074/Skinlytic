@@ -52,7 +52,9 @@ fun CosmeticCard(
                 modifier = Modifier.clip(RoundedCornerShape(10.dp))
             )
             Column (modifier = Modifier.weight(1f)) {
-                Text(text = cosmetic.step, style = MaterialTheme.typography.titleMedium)
+                Text(text = stringResource(id =
+                    R.string.step_details, cosmetic.step, cosmetic.stepName),
+                    style = MaterialTheme.typography.titleMedium) // Revisar: Añadir color
                 Text(text = cosmetic.name, style = MaterialTheme.typography.titleMedium)
 
                 Row(

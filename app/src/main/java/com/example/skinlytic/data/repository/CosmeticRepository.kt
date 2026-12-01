@@ -8,6 +8,10 @@ class CosmeticRepository(private val dao: CosmeticDao) {
 
     val allCosmetics: Flow<List<CosmeticEntity>> = dao.obtainAll()
 
+    val allCosmeticsDay: Flow<List<CosmeticEntity>> = dao.obtainDay()
+
+    val allCosmeticsNight: Flow<List<CosmeticEntity>> = dao.obtainNight()
+
     suspend fun insert(cosmetic: CosmeticEntity) { dao.insert(cosmetic) }
     suspend fun update(cosmetic: CosmeticEntity) { dao.update(cosmetic) }
     suspend fun delete(cosmetic: CosmeticEntity) { dao.delete(cosmetic) }
