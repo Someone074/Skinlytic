@@ -53,6 +53,22 @@ class CosmeticViewModel(private val repository: CosmeticRepository) : ViewModel(
         }
     }
 
+    fun deleteCosmetic(id: Int) {
+        viewModelScope.launch {
+            val cosmeticToDelete = CosmeticEntity(
+                id = id,
+                name = "",
+                stepName = "",
+                openingDate = 0L,
+                paoMonths = 0,
+                step = 0,
+                composition = "",
+                isDaytime = true
+            )
+            repository.delete(cosmeticToDelete)
+        }
+    }
+
     fun getExpirationInfo(openingDate: Long, paoMonths: Int): Pair<String, Boolean> {
         val calendar = Calendar.getInstance().apply { // Calcula la fecha de caducidad
             timeInMillis = openingDate

@@ -2,6 +2,7 @@ package com.example.skinlytic.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,15 +13,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -81,8 +86,10 @@ fun CosmeticEditorScreen(
         }
     }
 
-    val headerContainerColor = if (!isNightUsage) { MaterialTheme.colorScheme.primaryContainer
-    } else { MaterialTheme.colorScheme.secondaryContainer }
+    /*
+        val headerContainerColor = if (!isNightUsage) { MaterialTheme.colorScheme.primaryContainer
+        } else { MaterialTheme.colorScheme.secondaryContainer }
+    */
 
     val headerContentColor = if (!isNightUsage) { MaterialTheme.colorScheme.onPrimaryContainer
     } else { MaterialTheme.colorScheme.onSecondaryContainer }
@@ -91,7 +98,10 @@ fun CosmeticEditorScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Column {
+                    Column(
+                        modifier = Modifier.padding(start = 12.dp), // Espacio entre botón y texto
+                        verticalArrangement = Arrangement.spacedBy(2.dp) // Espacio entre título y subtítulo
+                    ) {
                         Text(
                             text = stringResource(
                                 id = if (cosmeticId > 0) R.string.edit_cosmetic else R.string.add_cosmetic
@@ -123,11 +133,7 @@ fun CosmeticEditorScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = headerContainerColor,
-                    titleContentColor = headerContentColor,
-                    navigationIconContentColor = headerContentColor
-                )
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         }
     ) { innerPadding ->
@@ -247,6 +253,27 @@ fun CosmeticEditorScreen(
                     text = stringResource(id = R.string.save_changes),
                     style = MaterialTheme.typography.labelLarge
                 )
+            }
+
+            // Botón de eliminar (solo visible al editar un cosmético existente)
+            if (cosmeticId > 0) {
+                FilledIconButton(
+                    onClick = {
+                        viewModel.deleteCosmetic(cosmeticId)
+                        onComeback() // Regresa automáticamente al catálogo tras borrar
+                    },
+                    shape = CircleShape,
+                    colors = IconButtonDefaults.filledIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    ),
+                    modifier = Modifier.size(48.dp) // Misma altura que el botón de Guardar cambios
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Eliminar cosmético"
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))

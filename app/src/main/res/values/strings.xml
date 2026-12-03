@@ -32,7 +32,7 @@
     <string name="btn_back">Volver</string>
     <string name="field_openingDate">Fecha de primer uso</string>
     <string name="home_date">Jueves, 1 de octubre</string>
-    <string name="home_greeting">Buenos días, Lucía</string>
+    <string name="home_greeting">Buenos días, \nLucía</string>
     <string name="home_weather_summary">18ºC • humedad alta</string>
     <string name="home_weather_tip">Hoy tu piel te agradecerá hidratación ligera y SPF.</string>
     <string name="home_routines_title">Mis rutinas</string>

@@ -1,12 +1,16 @@
 package com.example.skinlytic.ui.screens
 
+import androidx.compose.foundation.Image
+import com.example.skinlytic.ui.components.RoutineImageCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,11 +26,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.skinlytic.R
+import com.example.skinlytic.ui.components.WeatherTipCard
 
 @Composable
 fun HomeScreen(
@@ -36,9 +44,16 @@ fun HomeScreen(
 ) {
     val scrollState = rememberScrollState()
 
+    Image(
+        painter = painterResource(id = R.drawable.home_bg),
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
+        modifier = Modifier.fillMaxSize()
+    )
+
     Scaffold(
-        modifier = modifier.fillMaxSize(),
-        containerColor = MaterialTheme.colorScheme.background
+        containerColor = Color.Transparent,
+        modifier = Modifier.fillMaxSize()
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -53,132 +68,75 @@ fun HomeScreen(
                 Text(
                     text = stringResource(id = R.string.home_date),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = Color.White
                 )
                 Text(
                     text = stringResource(id = R.string.home_greeting),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground
+                    style = MaterialTheme.typography.headlineLarge,
+                    color = Color.White
                 )
             }
 
             // Tarjeta informativa de clima / consejo del día
-            Card(
-                shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Text(
-                        text = stringResource(id = R.string.home_weather_summary),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Text(
-                        text = stringResource(id = R.string.home_weather_tip),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-            }
+            WeatherTipCard()
+
+            Spacer(modifier = Modifier.height(100.dp))
 
             // Cabecera de sección de rutinas
             Text(
                 text = stringResource(id = R.string.home_routines_title),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onBackground,
+                style = MaterialTheme.typography.titleMedium,
+                color = Color.White,
                 modifier = Modifier.padding(top = 4.dp)
             )
 
-            // Tarjeta Rutina diurna
-            Card(
-                onClick = onOpenDayRoutine,
-                shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                ),
-                modifier = Modifier.fillMaxWidth()
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(18.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Text(
-                            text = stringResource(id = R.string.day_routine),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = stringResource(id = R.string.day_routine)
-                    )
-                }
+                // Tarjeta Rutina diurna
+                RoutineImageCard(
+                    title = stringResource(id = R.string.day_routine),
+                    backgroundRes = R.drawable.routineaccess_day,
+                    icon = R.drawable.sun,
+                    contentColor = Color(0xFF3E2D26),
+                    onClick = onOpenDayRoutine,
+                    modifier = Modifier.weight(1f)
+                )
+
+                // Tarjeta Rutina nocturna
+                RoutineImageCard(
+                    title = stringResource(id = R.string.night_routine),
+                    backgroundRes = R.drawable.routineaccess_night,
+                    icon = R.drawable.moon,
+                    contentColor = Color.White,
+                    onClick = onOpenNightRoutine,
+                    modifier = Modifier.weight(1f)
+                )
             }
 
-            // Tarjeta Rutina nocturna
-            Card(
-                onClick = onOpenNightRoutine,
-                shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(18.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Text(
-                            text = stringResource(id = R.string.night_routine),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = stringResource(id = R.string.night_routine)
-                    )
-                }
-            }
+            Spacer(modifier = Modifier.height(140.dp))
 
-            // Frase de cierre opcional desde strings.xml
-            Text(
-                text = stringResource(id = R.string.home_footer_quote),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
+            // Frase para motivar
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 8.dp)
-            )
+                    .padding(top = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.leaf),
+                    contentDescription = null,
+                    tint = Color.Unspecified,
+                    modifier = Modifier.size(14.dp)
+                )
+                Text(
+                    text = stringResource(id = R.string.home_footer_quote),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.White
+                )
+            }
         }
     }
 }

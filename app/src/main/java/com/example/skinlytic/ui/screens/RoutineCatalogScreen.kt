@@ -1,16 +1,19 @@
 package com.example.skinlytic.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -42,6 +45,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -79,6 +84,9 @@ fun RoutineCatalogScreen(
 
     // Cosméticos mostrados (Vigentes o Caducados)
     val displayedCosmetics = if (showExpired) expiredList else activeList
+
+    val headerBgRes = if (isDaytime) { R.drawable.routinetop_day
+    } else { R.drawable.routinetop_night }
 
     ModalNavigationDrawer(
         drawerState = drawerState,
@@ -135,35 +143,53 @@ fun RoutineCatalogScreen(
     ) {
         Scaffold(
             topBar = {
-                Column(
-                    modifier = Modifier.background(MaterialTheme.colorScheme.primaryContainer)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .wrapContentHeight()
                 ) {
-                    TopAppBar(
-                        title = {
-                            Column {
-                                Text(
-                                    text = stringResource(id =
-                                        if (isDaytime) R.string.day_routine else R.string.night_routine),
-                                    color = Color.White,
-                                    fontSize = 32.sp
-                                )
-                                Text(
-                                    text = stringResource(id =
-                                        if (isDaytime) R.string.txt_day_routine else R.string.txt_night_routine),
-                                    color = Color.White,
-                                    style = MaterialTheme.typography.bodySmall
-                                )
-                            }
-                        },
-                        colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+                    Image(
+                        painter = painterResource(id = headerBgRes),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.matchParentSize()
                     )
-                    ExpirationFilterToggle( // Filtro estilo cápsula
-                        showExpired = showExpired,
-                        onFilterChange = { showExpired = it },
-                        activeCount = activeList.size,
-                        expiredCount = expiredList.size,
-                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp)
-                    )
+                    Column(
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Spacer(modifier = Modifier.height(15.dp))
+                        TopAppBar(
+                            title = {
+                                Column {
+                                    Text(
+                                        text = stringResource(
+                                            id =
+                                                if (isDaytime) R.string.day_routine else R.string.night_routine
+                                        ),
+                                        color = Color.White,
+                                        fontSize = 32.sp
+                                    )
+                                    Text(
+                                        text = stringResource(
+                                            id =
+                                                if (isDaytime) R.string.txt_day_routine else R.string.txt_night_routine
+                                        ),
+                                        color = Color.White,
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                }
+                            },
+                            colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        ExpirationFilterToggle( // Filtro estilo cápsula
+                            showExpired = showExpired,
+                            onFilterChange = { showExpired = it },
+                            activeCount = activeList.size,
+                            expiredCount = expiredList.size,
+                            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp)
+                        )
+                    }
                 }
             },
             // Botón de hamburguesa para abrir el Drawer
