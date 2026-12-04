@@ -17,7 +17,7 @@ import java.util.Locale
 class CosmeticViewModel(private val repository: CosmeticRepository) : ViewModel() {
 
     // Conversión automática del Flow de Room en StateFlow reactivo para Compose
-    val CosmeticsList: StateFlow<List<CosmeticEntity>> = repository.allCosmetics // Revisar
+    val CosmeticsList: StateFlow<List<CosmeticEntity>> = repository.allCosmetics
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),

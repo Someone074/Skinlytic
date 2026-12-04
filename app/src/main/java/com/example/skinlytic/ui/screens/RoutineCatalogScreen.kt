@@ -163,16 +163,14 @@ fun RoutineCatalogScreen(
                                 Column {
                                     Text(
                                         text = stringResource(
-                                            id =
-                                                if (isDaytime) R.string.day_routine else R.string.night_routine
+                                            id = if (isDaytime) R.string.day_routine else R.string.night_routine
                                         ),
                                         color = Color.White,
                                         fontSize = 32.sp
                                     )
                                     Text(
                                         text = stringResource(
-                                            id =
-                                                if (isDaytime) R.string.txt_day_routine else R.string.txt_night_routine
+                                            id = if (isDaytime) R.string.txt_day_routine else R.string.txt_night_routine
                                         ),
                                         color = Color.White,
                                         style = MaterialTheme.typography.bodySmall
