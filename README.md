@@ -49,19 +49,21 @@ A continuación se recoge la comparativa entre el diseño realizado en Figma (UT
 
 | Pantalla | Mockup UT1 (Figma) | Captura App UT2 (Emulador 1) |
 | :--- | :--- | :--- |
-| Inicio (`HomeScreen`) | ![Mockup Inicio](docs/screenshots/mockup_home.png) | ![Captura Inicio AVD 1](docs/screenshots/avd1_home.png) |
-| Catálogo Rutina diurna | ![Mockup Catálogo Día](docs/screenshots/mockup_day.png) | ![Captura Catálogo Día AVD 1](docs/screenshots/avd1_catalog_day.png) |
-| Catálogo Rutina nocturna | ![Mockup Catálogo Noche](docs/screenshots/mockup_night.png) | ![Captura Catálogo Noche AVD 1](docs/screenshots/avd1_catalog_night.png) |
-| Editor de cosmético | ![Mockup Editor](docs/screenshots/mockup_edit_add.png) | ![Captura Editor AVD 1](docs/screenshots/avd1_editor.png) |
+| Inicio (`HomeScreen`) | <img src="docs/screenshots/mockup_home.png" alt="Mockup Inicio" width="220" /> | <img src="docs/screenshots/avd1_home.png" alt="Captura Inicio AVD 1" width="220" /> |
+| Catálogo Rutina diurna | <img src="docs/screenshots/mockup_day.png" alt="Mockup Catálogo Día" width="220" /> | <img src="docs/screenshots/avd1_catalog_day.png" alt="Captura Catálogo Día AVD 1" width="220" /> |
+| Catálogo Rutina nocturna | <img src="docs/screenshots/mockup_night.png" alt="Mockup Catálogo Noche" width="220" /> | <img src="docs/screenshots/avd1_catalog_night.png" alt="Captura Catálogo Noche AVD 1" width="220" /> |
+| Editor de cosmético | <img src="docs/screenshots/mockup_edit_add.png" alt="Mockup Editor" width="220" /> | <img src="docs/screenshots/avd1_editor.png" alt="Captura Editor AVD 1" width="220" /> |
 
 ### AVD 2: Small Phone | API 37.0 (4,65")
 
 | Pantalla | Mockup UT1 (Figma) | Captura App UT2 (Emulador 2) |
 | :--- | :--- | :--- |
-| Inicio (`HomeScreen`) | ![Mockup Inicio](docs/screenshots/mockup_home.png) | ![Captura Inicio AVD 2](docs/screenshots/avd2_home.png) |
-| Catálogo Rutina diurna | ![Mockup Catálogo Día](docs/screenshots/mockup_day.png) | ![Captura Catálogo Día AVD 2](docs/screenshots/avd2_catalog_day.png) |
-| Catálogo Rutina nocturna | ![Mockup Catálogo Noche](docs/screenshots/mockup_night.png) | ![Captura Catálogo Noche AVD 2](docs/screenshots/avd2_catalog_night.png) |
-| Editor de cosmético | ![Mockup Editor](docs/screenshots/mockup_edit_add.png) | ![Captura Editor AVD 2](docs/screenshots/avd2_editor.png) |
+| Inicio (`HomeScreen`) | <img src="docs/screenshots/mockup_home.png" alt="Mockup Inicio" width="220" /> | <img src="docs/screenshots/avd2_home.png" alt="Captura Inicio AVD 2" width="220" /> |
+| Catálogo Rutina diurna | <img src="docs/screenshots/mockup_day.png" alt="Mockup Catálogo Día" width="220" /> | <img src="docs/screenshots/avd2_catalog_day.png" alt="Captura Catálogo Día AVD 2" width="220" /> |
+| Catálogo Rutina nocturna | <img src="docs/screenshots/mockup_night.png" alt="Mockup Catálogo Noche" width="220" /> | <img src="docs/screenshots/avd2_catalog_night.png" alt="Captura Catálogo Noche AVD 2" width="220" /> |
+| Editor de cosmético | <img src="docs/screenshots/mockup_edit_add.png" alt="Mockup Editor" width="220" /> | <img src="docs/screenshots/avd2_editor.png" alt="Captura Editor AVD 2" width="220" /> |
+
+Para el segundo emulador, es necesario hacer scroll para poder visualizar las pantallas completamente.
 
 ## Uso de IA
 
