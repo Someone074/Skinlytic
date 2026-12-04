@@ -4,8 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.skinlytic.data.repository.CosmeticRepository
 import com.example.skinlytic.data.local.CosmeticEntity
+import com.example.skinlytic.data.local.CosmeticMockData
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -99,6 +101,17 @@ class CosmeticViewModel(private val repository: CosmeticRepository) : ViewModel(
                 isDaytime = isDaytime
             )
             repository.update(updatedCosmetic)
+        }
+    }
+
+    fun seedSampleCosmeticsIfEmpty() {
+        viewModelScope.launch {
+            val currentCosmetics = repository.allCosmetics.first()
+            if (currentCosmetics.isEmpty()) {
+                CosmeticMockData.sampleCosmetics().forEach { cosmetic ->
+                    repository.insert(cosmetic)
+                }
+            }
         }
     }
 }

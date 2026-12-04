@@ -3,6 +3,7 @@ package com.example.skinlytic.ui.navigation
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -27,6 +28,10 @@ fun AppNavHost() {
     val cosmeticViewModel: CosmeticViewModel = viewModel(
         factory = CosmeticViewModelFactory(app.repository)
     )
+
+    LaunchedEffect(Unit) {
+        cosmeticViewModel.seedSampleCosmeticsIfEmpty()
+    }
 
     NavHost(
         navController = navController,

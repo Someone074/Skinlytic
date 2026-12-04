@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -34,6 +35,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -49,6 +51,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.skinlytic.R
 import com.example.skinlytic.ui.components.InputField
+import com.example.skinlytic.ui.components.formatDateDotMonthYear
+import com.example.skinlytic.ui.components.parseDateDotMonthYearToMillis
 import com.example.skinlytic.ui.viewmodel.CosmeticViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -72,24 +76,25 @@ fun CosmeticEditorScreen(
     // Checkbox invertido respecto a isDaytime inicial: marcado si es para uso nocturno
     var isNightUsage by remember(isDaytime) { mutableStateOf(!isDaytime) }
 
+    var openingDateMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var openingDateText by remember { mutableStateOf(formatDateDotMonthYear(openingDateMillis)) }
+
     LaunchedEffect(cosmeticId) {
         if (cosmeticId > 0) {
             viewModel.getCosmeticById(cosmeticId)?.let { cosmetic ->
                 name = cosmetic.name
                 stepName = cosmetic.stepName
                 step = cosmetic.step.toString()
-                openingDate = cosmetic.openingDate.toString()
+                openingDateMillis = cosmetic.openingDate
+                openingDate = formatDateDotMonthYear(cosmetic.openingDate)
                 paoMonths = cosmetic.paoMonths.toString()
                 composition = cosmetic.composition
                 isNightUsage = !cosmetic.isDaytime
             }
+        } else {
+            openingDate = formatDateDotMonthYear(openingDateMillis)
         }
     }
-
-    /*
-        val headerContainerColor = if (!isNightUsage) { MaterialTheme.colorScheme.primaryContainer
-        } else { MaterialTheme.colorScheme.secondaryContainer }
-    */
 
     val headerContentColor = if (!isNightUsage) { MaterialTheme.colorScheme.onPrimaryContainer
     } else { MaterialTheme.colorScheme.onSecondaryContainer }
@@ -162,7 +167,7 @@ fun CosmeticEditorScreen(
             Spacer(modifier = Modifier.height(12.dp))
 
             InputField(valor = name, onChange = { name = it }, etiqueta = R.string.field_name, keyboardType = KeyboardType.Text)
-            InputField(valor = stepName, onChange = { stepName = it }, etiqueta = R.string.field_brand, keyboardType = KeyboardType.Text)
+            InputField(valor = stepName, onChange = { stepName = it }, etiqueta = R.string.field_stepname, keyboardType = KeyboardType.Text)
 
             InputField(valor = step,
                 onChange = { newValue ->
@@ -170,11 +175,17 @@ fun CosmeticEditorScreen(
                 },
                 etiqueta = R.string.field_step, keyboardType = KeyboardType.Number)
 
-            InputField(valor = openingDate,
-                onChange = { newValue ->
-                    if (newValue.all { it.isDigit() }) openingDate = newValue
+            InputField(
+                valor = openingDate,
+                onChange = { nuevoTexto ->
+                    openingDate = nuevoTexto
+                    parseDateDotMonthYearToMillis(nuevoTexto)?.let { parsedMillis ->
+                        openingDateMillis = parsedMillis
+                    }
                 },
-                etiqueta = R.string.field_openingDate, keyboardType = KeyboardType.Number)
+                etiqueta = R.string.field_openingDate,
+                keyboardType = KeyboardType.Text
+            )
 
             InputField(
                 valor = paoMonths,
@@ -205,74 +216,85 @@ fun CosmeticEditorScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             val parsedStep = step.toIntOrNull()
-            val parsedOpeningDate = openingDate.toLongOrNull()
+            val parsedOpeningDateMillis = parseDateDotMonthYearToMillis(openingDate)
             val parsedPaoMonths = paoMonths.toIntOrNull()
             val isFormValid = name.isNotBlank() &&
                     stepName.isNotBlank() &&
                     parsedStep != null && parsedStep > 0 &&
-                    parsedOpeningDate != null &&
+                    parsedOpeningDateMillis != null &&
                     parsedPaoMonths != null && parsedPaoMonths > 0
 
-            Button(
-                onClick = {
-                    if (!isFormValid) return@Button
-
-                    val finalIsDaytime = !isNightUsage
-
-                    if (cosmeticId > 0) {
-                        viewModel.updateCosmetic(
-                            id = cosmeticId,
-                            name = name.trim(),
-                            stepName = stepName.trim(),
-                            openingDate = parsedOpeningDate!!,
-                            paoMonths = parsedPaoMonths!!,
-                            step = parsedStep!!,
-                            composition = composition.trim(),
-                            isDaytime = finalIsDaytime
-                        )
-                    } else {
-                        viewModel.addCosmetic(
-                            name = name.trim(),
-                            stepName = stepName.trim(),
-                            openingDate = parsedOpeningDate!!,
-                            paoMonths = parsedPaoMonths!!,
-                            step = parsedStep!!,
-                            composition = composition.trim(),
-                            isDaytime = finalIsDaytime
-                        )
-                    }
-                    onSavedCosmetic(finalIsDaytime)
-                },
-                enabled = isFormValid,
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 19.dp)
-                    .height(48.dp)
+                    .navigationBarsPadding()
+                    .padding(horizontal = 19.dp, vertical = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = stringResource(id = R.string.save_changes),
-                    style = MaterialTheme.typography.labelLarge
-                )
-            }
-
-            // Botón de eliminar (solo visible al editar un cosmético existente)
-            if (cosmeticId > 0) {
-                FilledIconButton(
+                Button(
                     onClick = {
-                        viewModel.deleteCosmetic(cosmeticId)
-                        onComeback() // Regresa automáticamente al catálogo tras borrar
+                        if (!isFormValid) return@Button
+
+                        val finalOpeningDate = parsedOpeningDateMillis ?: openingDateMillis
+                        val parsedPao = paoMonths.toIntOrNull() ?: 6
+                        val parsedStep = step.toIntOrNull() ?: 1
+                        val finalIsDaytime = !isNightUsage
+
+                        if (cosmeticId > 0) {
+                            viewModel.updateCosmetic(
+                                id = cosmeticId,
+                                name = name,
+                                stepName = stepName,
+                                openingDate = finalOpeningDate,
+                                paoMonths = parsedPao,
+                                step = parsedStep,
+                                composition = composition,
+                                isDaytime = finalIsDaytime
+                            )
+                        } else {
+                            viewModel.addCosmetic(
+                                name = name,
+                                stepName = stepName,
+                                openingDate = finalOpeningDate,
+                                paoMonths = parsedPao,
+                                step = parsedStep,
+                                composition = composition,
+                                isDaytime = finalIsDaytime
+                            )
+                        }
+                        onSavedCosmetic(finalIsDaytime)
                     },
-                    shape = CircleShape,
-                    colors = IconButtonDefaults.filledIconButtonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = MaterialTheme.colorScheme.onError
-                    ),
-                    modifier = Modifier.size(48.dp) // Misma altura que el botón de Guardar cambios
+                    enabled = isFormValid,
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Delete,
-                        contentDescription = "Eliminar cosmético"
+                    Text(
+                        text = stringResource(id = R.string.save_changes),
+                        style = MaterialTheme.typography.labelLarge
                     )
+                }
+
+                // Botón de eliminar (solo visible al editar un cosmético existente)
+                if (cosmeticId > 0) {
+                    FilledIconButton(
+                        onClick = {
+                            viewModel.deleteCosmetic(cosmeticId)
+                            onComeback()
+                        },
+                        shape = CircleShape,
+                        colors = IconButtonDefaults.filledIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError
+                        ),
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Delete,
+                            contentDescription = "Eliminar cosmético"
+                        )
+                    }
                 }
             }
 
