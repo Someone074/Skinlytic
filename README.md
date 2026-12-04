@@ -17,6 +17,7 @@ En esta entrega correspondiente a la UT2 se ha implementado el Producto Mínimo 
 - **Cámara y selector de galería**: En el diseño de la UT1 se contempla asignar fotografías desde la cámara o la galería con comprobación de características mediante `PackageManager.hasSystemFeature()` y gestión de permisos. En este MVP de la UT2 se utiliza una imagen por defecto (`default_image`) y se pospone la integración de cámara, galería y selector de caducidad avanzado para la UT3.
 - **Datos meteorológicos en tiempo real y conectividad**: En este MVP los textos de saludo, fecha y clima se gestionan mediante recursos localizados en `strings.xml`; el consumo de API REST meteorológica y la gestión de red con `ConnectivityManager` quedan previstos para fases posteriores.
 - **Análisis avanzado de ingredientes**: Se almacena la composición (`composition`) de cada cosmético y se deja para futuras iteraciones el resaltado automático de activos o posibles irritantes.
+- **Navegación**: En el diseño original, no se iba a utilizar un menú en el catálogo para navegar por la app, sino solamente los botones para "Volver", dado que ambas rutinas se encuentran accesibles en la pantalla de Inicio.
 
 ## Arquitectura y organización del proyecto
 
